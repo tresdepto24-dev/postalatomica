@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>EstampiYA! - Certificación Cósmica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap');
+        .vintage-paper { background-color: #e5dcc3; background-image: url('https://www.transparenttextures.com/patterns/old-map.png'); }
+        .font-mono-retro { font-family: 'Courier Prime', monospace; }
+        .cyan-glow { text-shadow: 0 0 5px #22d3ee; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-800 p-8">
+
+    <div id="postalToPrint" class="vintage-paper p-6 w-[450px] shadow-2xl border-2 border-stone-400 mx-auto relative">
+        <!-- Encabezado con Sello Atómico -->
+        <div class="flex justify-between items-center mb-4 border-b-2 border-stone-400 pb-2">
+            <div class="text-cyan-600 font-bold text-xs cyan-glow">⚛ ESTAMPIYA! VÍA MILISEGUNDO</div>
+            <div class="text-xs uppercase font-serif tracking-widest">Postal Cósmica</div>
+        </div>
+
+        <!-- Foto -->
+        <div class="w-full h-56 bg-stone-300 border-2 border-stone-500 mb-4 flex items-center justify-center">
+            <img id="previewImg" src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=400&q=80" class="w-full h-full object-cover">
+        </div>
+
+        <!-- Campos de Texto -->
+        <div class="space-y-2 font-mono-retro text-sm">
+            <p><strong>DE:</strong> <span id="outputDe">Comandante</span></p>
+            <p><strong>PARA:</strong> <span id="outputPara">La Trinchera</span></p>
+            <p class="italic text-xs h-10 border-b border-stone-400" id="outputMensaje">Recordando momentos únicos a velocidad de la luz.</p>
+        </div>
+
+        <!-- Bloque de Certificación Técnica -->
+        <div class="mt-4 p-2 bg-cyan-950/10 border border-cyan-600 rounded text-[9px] font-mono-retro leading-tight">
+            <p class="text-cyan-700 font-bold">[CERTIFICACIÓN TÉCNICA]</p>
+            <p>GEO: <span id="geoData">-37.9961, -57.5351</span></p>
+            <p>TIMESTAMP: <span id="timeData">2026-08-09T14:58:11Z</span></p>
+            <p>HASH: <span id="hashData">8A9F-2B4C-1D7E-90FA-553C</span></p>
+        </div>
+    </div>
+
+    <!-- Botón de Acción -->
+    <div class="text-center mt-8">
+        <button id="btnDescargar" class="bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-3 px-8 rounded-full shadow-lg">
+            DESCARGAR POSTAL CERTIFICADA
+        </button>
+    </div>
+
+    <script>
+        // Actualizar datos técnicos automáticamente
+        document.getElementById('timeData').textContent = new Date().toISOString();
+        
+        // Lógica de descarga
+        document.getElementById('btnDescargar').addEventListener('click', () => {
+            html2canvas(document.getElementById('postalToPrint')).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `Estampiya_Certificada_${Date.now()}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        });
+    </script>
+</body>
+</html>
